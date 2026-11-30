@@ -1,12 +1,12 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Windows tray media controls (plus fork) with improved fallback app handling.",
   "homepage": "https://github.com/zunaidFarouque/TaskbarMediaControls-Plus",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/zunaidFarouque/TaskbarMediaControls-Plus/releases/download/v1.0.4/TaskbarMediaControls-Plus-v1.0.4-portable.zip",
-      "hash": "4d2cb9f70a55cb9976c4ca18968e7d6bc1fb6b2fd1e21266ecda31226c862b45"
+      "url": "https://github.com/zunaidFarouque/TaskbarMediaControls-Plus/releases/download/v1.0.5/TaskbarMediaControls-Plus-v1.0.5-portable.zip",
+      "hash": "856a7014ca2fe47ff864232d73f2efb88995c6790112a3cf23490576d02066e7"
     }
   },
   "depends": "dotnet-runtime",
