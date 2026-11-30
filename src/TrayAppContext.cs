@@ -14,7 +14,6 @@ public class TrayAppContext : ApplicationContext {
     private readonly IStartupManager _startupManager;
     private readonly SynchronizationContext? _uiContext;
     private readonly System.Windows.Forms.Timer[] _singleClickTimers = new System.Windows.Forms.Timer[3];
-    private readonly bool[] _suppressNextSingleClick = new bool[3];
     private readonly IconType?[] _appliedIconTypes = new IconType?[3];
 #if DEBUG
     private readonly System.Windows.Forms.Timer _memoryDiagnosticsTimer = new() { Interval = 60_000 };
@@ -90,11 +89,6 @@ public class TrayAppContext : ApplicationContext {
         _singleClickTimers[index] = new System.Windows.Forms.Timer { Interval = singleClickInterval };
         _singleClickTimers[index].Tick += (_, _) => {
             _singleClickTimers[index].Stop();
-            if (_suppressNextSingleClick[index]) {
-                _suppressNextSingleClick[index] = false;
-                return;
-            }
-
             ExecuteClickAction(GetSingleClickAction(index));
         };
 
@@ -109,13 +103,13 @@ public class TrayAppContext : ApplicationContext {
                 return;
             }
 
-            if (_suppressNextSingleClick[index]) {
-                _suppressNextSingleClick[index] = false;
+            ShowPressedFeedback(index);
+            _singleClickTimers[index].Stop();
+            if (GetDoubleClickAction(index) == ClickAction.DoNothing) {
+                ExecuteClickAction(GetSingleClickAction(index));
                 return;
             }
 
-            ShowPressedFeedback(index);
-            _singleClickTimers[index].Stop();
             _singleClickTimers[index].Start();
         };
 
@@ -124,9 +118,13 @@ public class TrayAppContext : ApplicationContext {
                 return;
             }
 
-            _suppressNextSingleClick[index] = true;
+            var doubleClickAction = GetDoubleClickAction(index);
+            if (doubleClickAction == ClickAction.DoNothing) {
+                return;
+            }
+
             _singleClickTimers[index].Stop();
-            ExecuteClickAction(GetDoubleClickAction(index));
+            ExecuteClickAction(doubleClickAction);
         };
 
         return icon;
